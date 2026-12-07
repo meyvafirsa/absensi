@@ -1,0 +1,20 @@
+@extends('layouts.admin')
+
+@section('title', 'Tambah Akun Admin')
+@section('eyebrow', 'Sistem')
+@section('page_title', 'Tambah Akun Admin')
+
+@section('content')
+    <div class="mb-3">
+        <a href="{{ route('admin.admins.index') }}" class="btn btn-ghost btn-sm">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Kembali ke daftar admin
+        </a>
+    </div>
+
+    <form method="POST" action="{{ route('admin.admins.store') }}">
+        @csrf
+
+        @include('admin.admins.partials.form', ['admin' => null])
+    </form>
+@endsection
