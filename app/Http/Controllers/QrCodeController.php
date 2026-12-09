@@ -53,22 +53,18 @@ class QrCodeController extends Controller
     }
 
     /**
-     * QR mengarah ke alamat form pendaftaran pada host yang sedang dipakai.
+     * QR mengarah ke alamat form pendaftaran yang dapat dibuka peserta.
      *
-     * Saat panel admin dibuka lewat localhost, host tersebut tidak bisa
-     * diakses ponsel. Untuk pengembangan lokal, QR_TARGET_URL dapat diisi
-     * alamat IP komputer (mis. http://192.168.1.10:8000/daftar).
+     * QR_TARGET_URL dipakai lebih dulu bila diisi, misalnya alamat IP
+     * komputer pada jaringan lokal. Jika kosong, QR mengikuti host yang
+     * sedang dipakai (cocok untuk domain publik).
      */
     private function targetUrl(): string
     {
-        $host = request()->getHost();
+        $configured = trim((string) config('qr.target_url', ''));
 
-        if (in_array($host, ['localhost', '127.0.0.1', '::1'], true)) {
-            $configured = trim((string) config('qr.target_url', ''));
-
-            if ($configured !== '' && filter_var($configured, FILTER_VALIDATE_URL) !== false) {
-                return $configured;
-            }
+        if ($configured !== '' && filter_var($configured, FILTER_VALIDATE_URL) !== false) {
+            return $configured;
         }
 
         return route('participant.register');

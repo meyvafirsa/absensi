@@ -27,7 +27,7 @@ class QrCodeTest extends TestCase
             ->assertSee(route('qr.png'), false);
     }
 
-    public function test_qr_page_uses_configured_target_when_opened_from_localhost(): void
+    public function test_qr_page_uses_configured_target_when_set(): void
     {
         config(['qr.target_url' => 'http://192.168.1.20:8000/daftar']);
 

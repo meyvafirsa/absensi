@@ -1,7 +1,8 @@
 #!/bin/bash
 #
-# Klik dua kali file ini untuk menyalakan server absensi + tunnel publik.
-# Jendela Terminal akan menampilkan URL yang dapat dibuka peserta dan admin.
+# Klik dua kali file ini untuk menyalakan absensi dalam mode lokal.
+# Tidak memakai hosting. Alamat tanpa port: http://absensi.test
+# Peserta dapat membuka alamat IP laptop dari HP yang tersambung Wi-Fi yang sama.
 
 cd /Users/firsameyva/Documents/absensi || {
     echo "Folder aplikasi tidak ditemukan: /Users/firsameyva/Documents/absensi"
@@ -9,7 +10,7 @@ cd /Users/firsameyva/Documents/absensi || {
     exit 1
 }
 
-./scripts/tunnel.sh
+./scripts/nyalakan-lokal.sh
 
 echo
 read -r -p "Tekan Enter untuk menutup jendela ini..."
