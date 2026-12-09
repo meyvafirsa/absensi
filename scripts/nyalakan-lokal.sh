@@ -31,25 +31,16 @@ if [ -z "$IP" ]; then
     exit 1
 fi
 
-# Alamat laptop memakai nama lokal yang tetap; QR absensi memakai IP Wi-Fi saat ini.
+# Alamat laptop memakai nama lokal yang tetap.
 /usr/bin/sed -i '' "s|^APP_URL=.*|APP_URL=http://absensi.test|" "$ENV_FILE"
 
-# Poster QR lembar komitmen memakai tautan pendek tetap.
+# Kedua poster QR memakai tautan pendek tetap.
 if ! grep -qE '^QR_TARGET_URL=' "$ENV_FILE"; then
     printf '\nQR_TARGET_URL=https://bit.ly/4Aboiv2\n' >> "$ENV_FILE"
 fi
 
-attendance_current="$(grep -E '^ATTENDANCE_QR_TARGET_URL=' "$ENV_FILE" | head -1 | cut -d= -f2- || true)"
-
-if [ "$attendance_current" != "http://${IP}/absensi" ]; then
-    if grep -qE '^ATTENDANCE_QR_TARGET_URL=' "$ENV_FILE"; then
-        /usr/bin/sed -i '' "s|^ATTENDANCE_QR_TARGET_URL=.*|ATTENDANCE_QR_TARGET_URL=http://${IP}/absensi|" "$ENV_FILE"
-    else
-        printf '\nATTENDANCE_QR_TARGET_URL=http://%s/absensi\n' "$IP" >> "$ENV_FILE"
-    fi
-
-    "$PHP" artisan optimize:clear >/dev/null 2>&1 || true
-    "$PHP" artisan optimize >/dev/null 2>&1 || true
+if ! grep -qE '^ATTENDANCE_QR_TARGET_URL=' "$ENV_FILE"; then
+    printf '\nATTENDANCE_QR_TARGET_URL=https://bit.ly/49cwU9G\n' >> "$ENV_FILE"
 fi
 
 # 1. Server aplikasi di 8010.
