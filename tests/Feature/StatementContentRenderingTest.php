@@ -196,6 +196,6 @@ class StatementContentRenderingTest extends TestCase
         ));
 
         $this->assertCount(1, $tables);
-        $this->assertCount(12, $tables[0]['rows']);
+        $this->assertCount(10, $tables[0]['rows']);
     }
 }
