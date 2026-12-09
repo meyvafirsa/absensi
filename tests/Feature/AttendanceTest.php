@@ -104,6 +104,8 @@ class AttendanceTest extends TestCase
             ->assertOk()
             ->assertSee('Kehadiran tercatat')
             ->assertSee($participant->name)
+            ->assertSee('Kembali ke Absensi')
+            ->assertDontSee('Kembali ke Beranda')
             ->assertDontSee('Isi Surat Pernyataan')
             ->assertDontSee('Mulai Isi Surat');
     }

@@ -67,9 +67,9 @@
                                 </dl>
 
                                 <div class="d-grid gap-2 mt-4">
-                                    <a href="{{ route('home') }}" class="btn btn-accent">
-                                        <i class="bi bi-house" aria-hidden="true"></i>
-                                        Kembali ke Beranda
+                                    <a href="{{ route('attendance.form') }}" class="btn btn-accent">
+                                        <i class="bi bi-person-check" aria-hidden="true"></i>
+                                        Kembali ke Absensi
                                     </a>
                                 </div>
                             </div>
