@@ -31,14 +31,17 @@ if [ -z "$IP" ]; then
     exit 1
 fi
 
-# Alamat laptop memakai nama lokal yang tetap; QR memakai IP Wi-Fi saat ini.
+# Alamat laptop memakai nama lokal yang tetap; QR absensi memakai IP Wi-Fi saat ini.
 /usr/bin/sed -i '' "s|^APP_URL=.*|APP_URL=http://absensi.test|" "$ENV_FILE"
 
-qr_current="$(grep -E '^QR_TARGET_URL=' "$ENV_FILE" | head -1 | cut -d= -f2- || true)"
+# Poster QR lembar komitmen memakai tautan pendek tetap.
+if ! grep -qE '^QR_TARGET_URL=' "$ENV_FILE"; then
+    printf '\nQR_TARGET_URL=https://bit.ly/4Aboiv2\n' >> "$ENV_FILE"
+fi
 
-if [ "$qr_current" != "http://${IP}/daftar" ]; then
-    /usr/bin/sed -i '' "s|^QR_TARGET_URL=.*|QR_TARGET_URL=http://${IP}/daftar|" "$ENV_FILE"
+attendance_current="$(grep -E '^ATTENDANCE_QR_TARGET_URL=' "$ENV_FILE" | head -1 | cut -d= -f2- || true)"
 
+if [ "$attendance_current" != "http://${IP}/absensi" ]; then
     if grep -qE '^ATTENDANCE_QR_TARGET_URL=' "$ENV_FILE"; then
         /usr/bin/sed -i '' "s|^ATTENDANCE_QR_TARGET_URL=.*|ATTENDANCE_QR_TARGET_URL=http://${IP}/absensi|" "$ENV_FILE"
     else
