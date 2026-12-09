@@ -21,7 +21,7 @@ class QrCodeTest extends TestCase
     {
         $this->get('/qr')
             ->assertOk()
-            ->assertSee('QR Mengisi Formulir Komitemen')
+            ->assertSee('Formulir Komitmen')
             ->assertSee(route('participant.register'), false)
             ->assertSee(route('qr.svg'), false)
             ->assertSee(route('qr.png'), false);

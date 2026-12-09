@@ -10,7 +10,7 @@
                 <div class="col-lg-8 col-xl-7">
                     <div class="form-card qr-poster text-center">
                         <p class="section-label">Akses Cepat</p>
-                        <h1 class="section-title mb-2">QR Mengisi Formulir Komitemen</h1>
+                        <h1 class="section-title mb-2">Formulir Komitmen</h1>
                         <p class="text-muted mb-4" style="line-height: 1.7;">
                             Tampilkan halaman ini di layar acara, atau cetak dan tempelkan pada papan informasi.
                             Peserta cukup memindai QR dengan kamera smartphone.
