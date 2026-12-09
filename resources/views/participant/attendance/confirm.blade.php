@@ -102,10 +102,6 @@
                                             <i class="bi bi-check2-circle" aria-hidden="true"></i>
                                             Halaman bukti kehadiran dapat ditunjukkan kepada panitia.
                                         </li>
-                                        <li>
-                                            <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
-                                            Anda tetap dapat mengisi surat pernyataan setelah absen.
-                                        </li>
                                     </ul>
                                 </aside>
                             </div>

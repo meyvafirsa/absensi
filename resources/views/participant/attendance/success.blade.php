@@ -67,11 +67,7 @@
                                 </dl>
 
                                 <div class="d-grid gap-2 mt-4">
-                                    <a href="{{ route('participant.register') }}" class="btn btn-accent">
-                                        <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
-                                        Isi Surat Pernyataan
-                                    </a>
-                                    <a href="{{ route('home') }}" class="btn btn-ghost">
+                                    <a href="{{ route('home') }}" class="btn btn-accent">
                                         <i class="bi bi-house" aria-hidden="true"></i>
                                         Kembali ke Beranda
                                     </a>

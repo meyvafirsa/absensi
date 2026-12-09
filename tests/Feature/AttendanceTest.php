@@ -45,7 +45,8 @@ class AttendanceTest extends TestCase
         $this->get('/absensi')
             ->assertOk()
             ->assertSee('Catat kehadiran Anda')
-            ->assertSee('name="personal_number"', false);
+            ->assertSee('name="personal_number"', false)
+            ->assertDontSee('Isi Surat Pernyataan');
     }
 
     public function test_unknown_personal_number_is_rejected(): void
@@ -101,7 +102,8 @@ class AttendanceTest extends TestCase
         $this->get('/absensi/selesai')
             ->assertOk()
             ->assertSee('Kehadiran tercatat')
-            ->assertSee($participant->name);
+            ->assertSee($participant->name)
+            ->assertDontSee('Isi Surat Pernyataan');
     }
 
     public function test_repeated_confirmation_does_not_create_duplicate_rows(): void

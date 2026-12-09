@@ -162,13 +162,6 @@
                                         </p>
                                     @endif
                                 @endif
-
-                                <hr class="my-4">
-
-                                <a href="{{ route('participant.register') }}" class="btn btn-ghost w-100 btn-sm">
-                                    <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
-                                    Isi Surat Pernyataan
-                                </a>
                             </aside>
                         </div>
                     </div>
