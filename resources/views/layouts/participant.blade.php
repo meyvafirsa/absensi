@@ -107,7 +107,9 @@
                     <p class="footer-heading">Informasi</p>
                     <a href="{{ route('home') }}" class="footer-link d-block">Beranda</a>
                     <a href="{{ route('home') }}#alur" class="footer-link d-block">Alur Persetujuan</a>
-                    <a href="{{ route('participant.register') }}" class="footer-link d-block">Mulai Isi Surat</a>
+                    @unless (request()->routeIs('attendance.*'))
+                        <a href="{{ route('participant.register') }}" class="footer-link d-block">Mulai Isi Surat</a>
+                    @endunless
                     <a href="{{ route('attendance.form') }}" class="footer-link d-block">Absensi Kehadiran</a>
                 </div>
 
