@@ -303,9 +303,6 @@
             Surat pernyataan ini telah saya baca dan saya setujui secara digital pada
             {{ $consent->approved_at->locale('id')->translatedFormat('d F Y, H:i') }} WIB.
         </p>
-        <p>
-            Persetujuan ini berlaku untuk versi surat {{ $version->version_number }}.
-        </p>
     </div>
 
     <table class="signature">
