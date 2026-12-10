@@ -245,7 +245,7 @@
                         </a>
                         <a href="{{ route('qr.show') }}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
                             <i class="bi bi-qr-code" aria-hidden="true"></i>
-                            Buka Poster QR
+                            Buka Poster QR Formulir Komitmen
                         </a>
                         <a href="{{ route('home') }}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
                             <i class="bi bi-globe2" aria-hidden="true"></i>

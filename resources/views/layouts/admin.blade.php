@@ -95,7 +95,7 @@
 
                     <a href="{{ route('qr.show') }}" class="admin-nav-link" target="_blank" rel="noopener">
                         <i class="bi bi-qr-code" aria-hidden="true"></i>
-                        Poster QR
+                        Poster QR Formulir Komitmen
                         <i class="bi bi-box-arrow-up-right ms-auto small" aria-hidden="true"></i>
                     </a>
 
