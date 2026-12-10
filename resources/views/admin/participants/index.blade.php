@@ -90,8 +90,8 @@
                     <label for="status" class="form-label">Status</label>
                     <select id="status" name="status" class="form-select">
                         <option value="">Semua</option>
-                        <option value="approved" @selected($filters['status'] === 'approved')>Sudah menyetujui surat</option>
-                        <option value="pending" @selected($filters['status'] === 'pending')>Belum menyetujui surat</option>
+                        <option value="approved" @selected($filters['status'] === 'approved')>Sudah menyetujui Lembar Komitmen</option>
+                        <option value="pending" @selected($filters['status'] === 'pending')>Belum menyetujui Lembar Komitmen</option>
                         <option value="outdated" @selected($filters['status'] === 'outdated')>Perlu menyetujui ulang</option>
                     </select>
                 </div>

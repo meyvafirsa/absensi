@@ -25,13 +25,13 @@
         <div class="stat-card is-success">
             <span class="stat-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
             <p class="stat-value">{{ number_format($approvedForProgress, 0, ',', '.') }}</p>
-            <p class="stat-label">Sudah menyetujui surat</p>
+            <p class="stat-label">Sudah menyetujui Lembar Komitmen</p>
         </div>
 
         <div class="stat-card is-warning">
             <span class="stat-icon"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>
             <p class="stat-value">{{ number_format($pendingForProgress, 0, ',', '.') }}</p>
-            <p class="stat-label">Belum menyetujui surat</p>
+            <p class="stat-label">Belum menyetujui Lembar Komitmen</p>
         </div>
 
         <div class="stat-card is-info">

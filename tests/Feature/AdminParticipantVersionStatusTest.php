@@ -190,8 +190,8 @@ class AdminParticipantVersionStatusTest extends TestCase
         $this->assertSame(1, $response->viewData('activeApproved'));
         $this->assertSame(1, $response->viewData('oldVersionOnly'));
 
-        $response->assertSee('Sudah menyetujui surat')
-            ->assertSee('Belum menyetujui surat')
+        $response->assertSee('Sudah menyetujui Lembar Komitmen')
+            ->assertSee('Belum menyetujui Lembar Komitmen')
             ->assertSee('1 peserta perlu menyetujui ulang setelah surat diperbarui.');
     }
 
