@@ -59,13 +59,13 @@
                         <div class="alert alert-info mt-4 mb-0 small text-start no-print" role="note">
                             <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
                             Pastikan alamat <strong>{{ $targetUrl }}</strong> dapat dibuka dari
-                            smartphone peserta. QR ini berbeda dari QR pendaftaran surat pernyataan.
+                            smartphone peserta. QR ini berbeda dari QR pendaftaran Lembar Komitmen.
                         </div>
 
                         <div class="mt-4 no-print">
                             <a href="{{ route('qr.show') }}" class="btn btn-ghost btn-sm">
                                 <i class="bi bi-qr-code" aria-hidden="true"></i>
-                                Lihat QR Pendaftaran Surat
+                                Lihat QR Pendaftaran Lembar Komitmen
                             </a>
                         </div>
                     </div>

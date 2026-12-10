@@ -76,7 +76,7 @@
                        class="admin-nav-link {{ request()->routeIs('admin.versions.*') ? 'is-active' : '' }}"
                        @if (request()->routeIs('admin.versions.*')) aria-current="page" @endif>
                         <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
-                        Surat Pernyataan
+                        Lembar Komitmen
                     </a>
 
                     <a href="{{ route('admin.office-units.index') }}"

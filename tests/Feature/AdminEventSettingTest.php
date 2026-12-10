@@ -218,7 +218,7 @@ class AdminEventSettingTest extends TestCase
 
         $this->asAdmin()->get('/admin/pengaturan')
             ->assertOk()
-            ->assertSee('Pratinjau kop surat')
+            ->assertSee('Pratinjau kop Lembar Komitmen')
             ->assertSee('Logo kiri')
             ->assertSee('Logo kanan');
 

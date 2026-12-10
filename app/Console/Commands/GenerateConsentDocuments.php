@@ -13,7 +13,7 @@ class GenerateConsentDocuments extends Command
                             {--force : Buat ulang PDF meskipun dokumen sudah ada}
                             {--participant= : Batasi ke satu Personal Number}';
 
-    protected $description = 'Membuat ulang PDF surat pernyataan untuk persetujuan yang dokumennya hilang atau rusak';
+    protected $description = 'Membuat ulang PDF Lembar Komitmen untuk persetujuan yang dokumennya hilang atau rusak';
 
     public function handle(ConsentDocumentService $documents): int
     {

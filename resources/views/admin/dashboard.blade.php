@@ -63,7 +63,7 @@
                             @if ($totalParticipants === 0)
                                 Belum ada peserta yang mengisi identitas.
                             @else
-                                Peserta sudah terdaftar tetapi belum ada yang menyetujui surat.
+                                Peserta sudah terdaftar tetapi belum ada yang menyetujui Lembar Komitmen.
                             @endif
                         </p>
                     </div>
@@ -124,19 +124,19 @@
                     <p class="admin-card-subtitle mt-3 mb-0">
                         {{ number_format($approvedForProgress, 0, ',', '.') }} dari
                         {{ number_format($totalParticipants, 0, ',', '.') }} peserta
-                        telah menyetujui surat pernyataan.
+                        telah menyetujui Lembar Komitmen.
                     </p>
 
                     @if ($activeVersion)
                         <div class="admin-active-progress">
                             <p class="mb-1 small fw-semibold">
-                                Surat pernyataan berlaku
+                                Lembar Komitmen berlaku
                             </p>
 
                             @if ($oldVersionOnly > 0)
                                 <p class="mb-1 small text-warning-emphasis">
                                     <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>
-                                    {{ number_format($oldVersionOnly, 0, ',', '.') }} peserta perlu menyetujui ulang setelah surat diperbarui.
+                                    {{ number_format($oldVersionOnly, 0, ',', '.') }} peserta perlu menyetujui ulang setelah Lembar Komitmen diperbarui.
                                 </p>
                                 <a href="{{ route('admin.participants.index', ['status' => 'outdated']) }}"
                                    class="small text-reset">
@@ -145,14 +145,14 @@
                                 </a>
                             @else
                                 <p class="mb-0 small text-muted">
-                                    Seluruh persetujuan mengikuti surat yang berlaku.
+                                    Seluruh persetujuan mengikuti Lembar Komitmen yang berlaku.
                                 </p>
                             @endif
                         </div>
                     @else
                         <p class="mb-0 small text-warning-emphasis mt-3">
                             <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>
-                            Surat pernyataan belum tersedia.
+                            Lembar Komitmen belum tersedia.
                         </p>
                     @endif
                 </div>
@@ -213,7 +213,7 @@
                             <dd>{{ number_format($activeOfficeUnits, 0, ',', '.') }}</dd>
                         </div>
                         <div>
-                            <dt>Surat pernyataan</dt>
+                            <dt>Lembar Komitmen</dt>
                             <dd>
                                 @if ($activeVersion)
                                     <a href="{{ route('admin.versions.preview') }}" class="text-reset">
@@ -229,7 +229,7 @@
                     <div class="d-grid gap-2 mt-3">
                         <a href="{{ route('admin.versions.index') }}" class="btn btn-ghost btn-sm">
                             <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
-                            Ubah Surat Pernyataan
+                            Ubah Lembar Komitmen
                         </a>
                         <a href="{{ route('admin.office-units.index') }}" class="btn btn-ghost btn-sm">
                             <i class="bi bi-diagram-3" aria-hidden="true"></i>

@@ -1,18 +1,18 @@
 @extends('layouts.admin')
 
-@section('title', 'Pratinjau Surat Pernyataan')
-@section('eyebrow', 'Pratinjau Surat')
-@section('page_title', 'Pratinjau Surat Pernyataan')
+@section('title', 'Pratinjau Lembar Komitmen')
+@section('eyebrow', 'Pratinjau Lembar Komitmen')
+@section('page_title', 'Pratinjau Lembar Komitmen')
 
 @section('content')
     <div class="mb-3 d-flex flex-wrap gap-2">
         <a href="{{ route('admin.versions.edit') }}" class="btn btn-ghost btn-sm">
             <i class="bi bi-arrow-left" aria-hidden="true"></i>
-            Kembali ke surat
+            Kembali ke Lembar Komitmen
         </a>
         <a href="{{ route('admin.versions.edit') }}" class="btn btn-accent btn-sm">
             <i class="bi bi-pencil-square" aria-hidden="true"></i>
-            Ubah Surat
+            Ubah Lembar Komitmen
         </a>
     </div>
 
@@ -46,7 +46,7 @@
         <div class="col-lg-4">
             <div class="admin-card">
                 <div class="admin-card-header">
-                    <h2 class="admin-card-title">Informasi surat</h2>
+                    <h2 class="admin-card-title">Informasi Lembar Komitmen</h2>
                     <span class="admin-badge is-approved">
                         <i class="bi bi-broadcast" aria-hidden="true"></i>
                         Berlaku
@@ -75,7 +75,7 @@
 
                     <div class="alert alert-info mt-3 mb-0 small" role="note">
                         <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
-                        Jika surat diubah setelah ada persetujuan, peserta akan diminta menyetujui ulang.
+                        Jika Lembar Komitmen diubah setelah ada persetujuan, peserta akan diminta menyetujui ulang.
                     </div>
                 </div>
             </div>

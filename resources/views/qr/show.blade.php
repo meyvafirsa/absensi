@@ -1,7 +1,7 @@
 @extends('layouts.participant')
 
 @section('title', 'QR Pendaftaran — '.$event->event_name)
-@section('meta_description', 'Pindai QR code untuk mengisi dan menyetujui surat pernyataan digital.')
+@section('meta_description', 'Pindai QR code untuk mengisi dan menyetujui Lembar Komitmen digital.')
 
 @section('content')
     <section class="section pt-4">

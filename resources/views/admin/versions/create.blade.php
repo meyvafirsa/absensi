@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 
-@section('title', 'Buat Surat Pernyataan')
+@section('title', 'Buat Lembar Komitmen')
 @section('eyebrow', 'Pengaturan Acara')
-@section('page_title', 'Buat Surat Pernyataan')
+@section('page_title', 'Buat Lembar Komitmen')
 
 @section('content')
     <div class="mb-3">

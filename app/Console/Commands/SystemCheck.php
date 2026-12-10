@@ -186,12 +186,12 @@ class SystemCheck extends Command
         $activeVersions = StatementVersion::query()->active()->count();
 
         $this->record(
-            'Surat pernyataan aktif',
+            'Lembar Komitmen aktif',
             $activeVersions === 1 ? 'ok' : 'fail',
             match (true) {
-                $activeVersions === 1 => 'Surat pernyataan aktif tersedia.',
-                $activeVersions === 0 => 'Belum ada surat pernyataan aktif. Peserta tidak dapat menyetujui.',
-                default => 'Ada '.$activeVersions.' surat aktif. Harus tepat satu.',
+                $activeVersions === 1 => 'Lembar Komitmen aktif tersedia.',
+                $activeVersions === 0 => 'Belum ada Lembar Komitmen aktif. Peserta tidak dapat menyetujui.',
+                default => 'Ada '.$activeVersions.' Lembar Komitmen aktif. Harus tepat satu.',
             }
         );
 

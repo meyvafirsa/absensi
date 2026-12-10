@@ -143,8 +143,8 @@ class AdminPanelTest extends TestCase
         $this->assertSame(1, $response->viewData('approvedParticipants'));
         $this->assertSame(0, $response->viewData('activeApproved'));
         $this->assertSame(1, $response->viewData('oldVersionOnly'));
-        $response->assertSee('peserta perlu menyetujui ulang setelah surat diperbarui.');
-        $response->assertSee('Surat pernyataan berlaku');
+        $response->assertSee('peserta perlu menyetujui ulang setelah Lembar Komitmen diperbarui.');
+        $response->assertSee('Lembar Komitmen berlaku');
     }
 
     public function test_participant_list_shows_all_participants(): void

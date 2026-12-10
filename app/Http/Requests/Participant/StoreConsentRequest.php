@@ -29,7 +29,7 @@ class StoreConsentRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'agree.accepted' => 'Anda harus membaca dan menyetujui surat pernyataan sebelum melanjutkan.',
+            'agree.accepted' => 'Anda harus membaca dan menyetujui Lembar Komitmen sebelum melanjutkan.',
             'signature.required' => 'Tanda tangan peserta wajib diisi sebelum menyetujui.',
             'signature.string' => 'Tanda tangan tidak valid. Silakan gambar ulang.',
         ];

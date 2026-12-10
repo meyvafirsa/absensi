@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 
-@section('title', 'Surat Pernyataan')
+@section('title', 'Lembar Komitmen')
 @section('eyebrow', 'Pengaturan Acara')
-@section('page_title', 'Surat Pernyataan')
+@section('page_title', 'Lembar Komitmen')
 
 @section('content')
     <div class="mb-3 d-flex flex-wrap gap-2">

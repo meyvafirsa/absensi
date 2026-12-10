@@ -28,7 +28,7 @@
         <div class="admin-card mb-4">
             <div class="admin-card-header">
                 <div>
-                    <h2 class="admin-card-title">Pratinjau kop surat</h2>
+                    <h2 class="admin-card-title">Pratinjau kop Lembar Komitmen</h2>
                     <p class="admin-card-subtitle">
                         Logo kanan sedikit lebih besar agar seimbang secara visual dengan logo kiri.
                     </p>
@@ -57,7 +57,7 @@
                         <div>
                             <h2 class="admin-card-title">Identitas acara</h2>
                             <p class="admin-card-subtitle">
-                                Data ini tampil di halaman peserta, poster QR, PDF surat, dan panel admin.
+                                Data ini tampil di halaman peserta, poster QR, PDF Lembar Komitmen, dan panel admin.
                             </p>
                         </div>
                     </div>
@@ -193,7 +193,7 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="letter_prefix" class="form-label">Awalan nomor surat</label>
+                                <label for="letter_prefix" class="form-label">Awalan nomor Lembar Komitmen</label>
                                 <input type="text"
                                        id="letter_prefix"
                                        name="letter_prefix"
@@ -212,9 +212,9 @@
                         <hr class="my-4">
 
                         <div class="mb-1">
-                            <label class="form-label">Logo kop surat</label>
+                            <label class="form-label">Logo kop Lembar Komitmen</label>
                             <p class="form-hint mt-0 mb-3">
-                                Dua logo ini tampil di kiri dan kanan bagian atas surat, baik di halaman peserta maupun PDF.
+                                Dua logo ini tampil di kiri dan kanan bagian atas Lembar Komitmen, baik di halaman peserta maupun PDF.
                                 Gunakan PNG atau JPG dengan latar transparan bila memungkinkan.
                             </p>
 
@@ -358,7 +358,7 @@
                             </li>
                             <li>
                                 <i class="bi bi-clock-history" aria-hidden="true"></i>
-                                Awalan nomor surat hanya memengaruhi nomor referensi yang dibuat setelah perubahan.
+                                Awalan nomor Lembar Komitmen hanya memengaruhi nomor referensi yang dibuat setelah perubahan.
                             </li>
                         </ul>
                     </div>

@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 class StatementVersionController extends Controller
 {
     /**
-     * Menu "Surat Pernyataan" langsung membuka surat yang berlaku.
+     * Menu "Lembar Komitmen" langsung membuka Lembar Komitmen yang berlaku.
      * Tidak ada daftar versi yang ditampilkan ke admin.
      */
     public function index(): RedirectResponse
@@ -28,7 +28,7 @@ class StatementVersionController extends Controller
         if (StatementVersion::query()->active()->exists()) {
             return redirect()
                 ->route('admin.versions.edit')
-                ->with('info', 'Surat pernyataan sudah tersedia. Silakan ubah isinya di halaman ini.');
+                ->with('info', 'Lembar Komitmen sudah tersedia. Silakan ubah isinya di halaman ini.');
         }
 
         return view('admin.versions.create');
@@ -60,14 +60,14 @@ class StatementVersionController extends Controller
 
         $logger->log(
             'letter.created',
-            'Membuat surat pernyataan — '.$statement->title.'.',
+            'Membuat Lembar Komitmen — '.$statement->title.'.',
             $statement,
             ['title' => $statement->title]
         );
 
         return redirect()
             ->route('admin.versions.edit')
-            ->with('success', 'Surat pernyataan berhasil disimpan dan langsung berlaku untuk peserta.');
+            ->with('success', 'Lembar Komitmen berhasil disimpan dan langsung berlaku untuk peserta.');
     }
 
     public function edit(): View|RedirectResponse
@@ -77,7 +77,7 @@ class StatementVersionController extends Controller
         if (! $statement) {
             return redirect()
                 ->route('admin.versions.create')
-                ->with('info', 'Belum ada surat pernyataan. Buat surat terlebih dahulu.');
+                ->with('info', 'Belum ada Lembar Komitmen. Buat Lembar Komitmen terlebih dahulu.');
         }
 
         return view('admin.versions.edit', [
@@ -87,9 +87,9 @@ class StatementVersionController extends Controller
     }
 
     /**
-     * Menyimpan perubahan surat.
+     * Menyimpan perubahan Lembar Komitmen.
      *
-     * Selama belum ada peserta yang menyetujui, isi surat diperbarui langsung.
+     * Selama belum ada peserta yang menyetujui, isi Lembar Komitmen diperbarui langsung.
      * Jika sudah ada persetujuan, sistem menyimpan salinan internal baru agar
      * PDF yang sudah ditandatangani tetap sah. Peserta akan diminta menyetujui
      * ulang tanpa istilah "versi" pada tampilan.
@@ -104,13 +104,13 @@ class StatementVersionController extends Controller
         if (! $current) {
             return redirect()
                 ->route('admin.versions.create')
-                ->with('info', 'Belum ada surat pernyataan. Buat surat terlebih dahulu.');
+                ->with('info', 'Belum ada Lembar Komitmen. Buat Lembar Komitmen terlebih dahulu.');
         }
 
         if ($current->title === $data['title'] && $current->body === $data['body']) {
             return redirect()
                 ->route('admin.versions.edit')
-                ->with('info', 'Tidak ada perubahan pada surat pernyataan.');
+                ->with('info', 'Tidak ada perubahan pada Lembar Komitmen.');
         }
 
         $hadConsents = $current->consents()->exists();
@@ -148,7 +148,7 @@ class StatementVersionController extends Controller
 
         $logger->log(
             'letter.updated',
-            'Memperbarui surat pernyataan — '.$data['title'].'.',
+            'Memperbarui Lembar Komitmen — '.$data['title'].'.',
             $target,
             [
                 'title_changed' => $beforeTitle !== $data['title'],
@@ -162,8 +162,8 @@ class StatementVersionController extends Controller
             ->with(
                 'success',
                 $hadConsents
-                    ? 'Surat pernyataan diperbarui. Peserta yang sudah menyetujui akan diminta menyetujui ulang.'
-                    : 'Surat pernyataan berhasil diperbarui.'
+                    ? 'Lembar Komitmen diperbarui. Peserta yang sudah menyetujui akan diminta menyetujui ulang.'
+                    : 'Lembar Komitmen berhasil diperbarui.'
             );
     }
 
@@ -174,7 +174,7 @@ class StatementVersionController extends Controller
         if (! $statement) {
             return redirect()
                 ->route('admin.versions.create')
-                ->with('info', 'Belum ada surat pernyataan. Buat surat terlebih dahulu.');
+                ->with('info', 'Belum ada Lembar Komitmen. Buat Lembar Komitmen terlebih dahulu.');
         }
 
         return view('admin.versions.preview', [
@@ -184,8 +184,8 @@ class StatementVersionController extends Controller
     }
 
     /**
-     * Harus dipanggil di dalam transaksi. Menonaktifkan surat lain terlebih
-     * dahulu agar tidak pernah ada dua surat aktif.
+     * Harus dipanggil di dalam transaksi. Menonaktifkan Lembar Komitmen lain terlebih
+     * dahulu agar tidak pernah ada dua Lembar Komitmen aktif.
      */
     private function markAsActive(StatementVersion $statement): void
     {

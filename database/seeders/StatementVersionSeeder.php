@@ -11,7 +11,7 @@ class StatementVersionSeeder extends Seeder
     public function run(): void
     {
         if (StatementVersion::query()->exists()) {
-            $this->command?->info('StatementVersionSeeder dilewati: versi surat sudah tersedia.');
+            $this->command?->info('StatementVersionSeeder dilewati: versi Lembar Komitmen sudah tersedia.');
 
             return;
         }

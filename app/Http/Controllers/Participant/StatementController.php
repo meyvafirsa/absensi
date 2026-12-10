@@ -65,7 +65,7 @@ class StatementController extends Controller
         if (! $version) {
             return redirect()
                 ->route('participant.statement')
-                ->with('error', 'Surat pernyataan belum tersedia. Silakan hubungi panitia.');
+                ->with('error', 'Lembar Komitmen belum tersedia. Silakan hubungi panitia.');
         }
 
         $existingConsent = Consent::query()
@@ -162,7 +162,7 @@ class StatementController extends Controller
     }
 
     /**
-     * Mengunduh PDF surat pernyataan milik peserta yang sedang login.
+     * Mengunduh PDF Lembar Komitmen milik peserta yang sedang login.
      * Peserta hanya dapat mengakses dokumennya sendiri.
      */
     public function download(Request $request, Consent $consent): StreamedResponse|RedirectResponse
@@ -198,7 +198,7 @@ class StatementController extends Controller
         }
 
         $path = Storage::disk(ConsentDocumentService::DISK)->path($consent->document_path);
-        $filename = 'Surat-Pernyataan-'.Str::slug($participant->personal_number).'.pdf';
+        $filename = 'Lembar-Komitmen-'.Str::slug($participant->personal_number).'.pdf';
         $disposition = $request->boolean('download') ? 'attachment' : 'inline';
 
         return response()->stream(

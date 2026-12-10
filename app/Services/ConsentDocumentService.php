@@ -27,17 +27,17 @@ class ConsentDocumentService
 
     public const STATUS_ERROR = 'error';
 
-    /** Tinggi tampilan logo kop surat di PDF (mm). */
+    /** Tinggi tampilan logo kop Lembar Komitmen di PDF (mm). */
     private const LOGO_HEIGHT_MM = 9.0;
 
     /** Logo kanan sedikit lebih besar agar seimbang secara visual. */
     private const LOGO_RIGHT_SCALE = 1.12;
 
-    /** Batas lebar logo kop surat agar tidak mendesak judul (mm). */
+    /** Batas lebar logo kop Lembar Komitmen agar tidak mendesak judul (mm). */
     private const LOGO_MAX_WIDTH_MM = 38.0;
 
     /**
-     * Membuat PDF surat pernyataan yang sudah disetujui dan menyimpannya
+     * Membuat PDF Lembar Komitmen yang sudah disetujui dan menyimpannya
      * di disk privat. Dokumen hanya dibuat satu kali saat persetujuan dicatat.
      */
     public function generate(Consent $consent): Consent
@@ -45,7 +45,7 @@ class ConsentDocumentService
         $consent->loadMissing(['participant.officeUnit', 'statementVersion']);
 
         if (! $consent->participant || ! $consent->statementVersion) {
-            throw new RuntimeException('Data peserta atau versi surat tidak lengkap untuk membuat PDF.');
+            throw new RuntimeException('Data peserta atau versi Lembar Komitmen tidak lengkap untuk membuat PDF.');
         }
 
         $event = EventSetting::current();
@@ -93,7 +93,7 @@ class ConsentDocumentService
     }
 
     /**
-     * Membaca logo kop surat dari disk publik lalu menanamkannya sebagai data
+     * Membaca logo kop Lembar Komitmen dari disk publik lalu menanamkannya sebagai data
      * URI. Dengan begitu PDF menyimpan logo saat dokumen dibuat dan tidak
      * bergantung pada berkas yang mungkin diganti di kemudian hari.
      *

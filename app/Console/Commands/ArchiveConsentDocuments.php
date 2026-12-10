@@ -16,7 +16,7 @@ class ArchiveConsentDocuments extends Command
     protected $signature = 'consents:archive
                             {--participant= : Batasi ke satu Personal Number}';
 
-    protected $description = 'Membuat arsip ZIP PDF surat pernyataan beserta manifest untuk penyimpanan pascakegiatan';
+    protected $description = 'Membuat arsip ZIP PDF Lembar Komitmen beserta manifest untuk penyimpanan pascakegiatan';
 
     public function handle(ConsentDocumentService $documents): int
     {
@@ -96,7 +96,7 @@ class ArchiveConsentDocuments extends Command
                 'Nama Peserta',
                 'Kode Uker',
                 'Kantor Cabang',
-                'Judul Surat',
+                'Judul Lembar Komitmen',
                 'Waktu Persetujuan',
                 'SHA-256',
             ]);
@@ -191,7 +191,7 @@ class ArchiveConsentDocuments extends Command
     private function readme(int $count): string
     {
         return implode("\n", [
-            'Arsip Surat Pernyataan Digital',
+            'Arsip Lembar Komitmen Digital',
             'Dibuat: '.now()->format('Y-m-d H:i:s'),
             'Jumlah dokumen: '.$count,
             '',

@@ -1,7 +1,7 @@
 @extends('layouts.participant')
 
-@section('title', 'Surat Pernyataan Digital — '.$event->event_name)
-@section('meta_description', 'Masukkan PN, baca surat pernyataan, setujui, dan unduh dokumen PDF untuk '.$event->event_name.'. Proses cepat langsung dari smartphone.')
+@section('title', 'Lembar Komitmen Digital — '.$event->event_name)
+@section('meta_description', 'Masukkan PN, baca Lembar Komitmen, setujui, dan unduh dokumen PDF untuk '.$event->event_name.'. Proses cepat langsung dari smartphone.')
 
 @section('body_class', 'has-mobile-cta')
 
@@ -24,18 +24,18 @@
                     </span>
 
                     <h1 class="hero-title">
-                        Surat Pernyataan
+                        Lembar Komitmen
                         <span class="text-accent">Digital</span>
                     </h1>
 
                     <p class="hero-lead">
-                        Masukkan Personal Number, baca surat pernyataan, lalu berikan persetujuan Anda untuk
+                        Masukkan Personal Number, baca Lembar Komitmen, lalu berikan persetujuan Anda untuk
                         <strong>{{ $event->event_name }}</strong> — cukup dari smartphone tanpa perlu install aplikasi.
                     </p>
 
                     <div class="hero-actions">
                         <a href="{{ route('participant.register') }}" class="btn btn-accent">
-                            Mulai Isi Surat
+                            Mulai Isi Lembar Komitmen
                             <i class="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
                         <a href="{{ route('home') }}#alur" class="btn btn-ghost">
@@ -82,7 +82,7 @@
                                 <span class="journey-num">2</span>
                                 <div>
                                     <p class="journey-step-title">Baca &amp; setujui</p>
-                                    <p class="journey-step-text">Centang pernyataan setelah membaca seluruh isi surat.</p>
+                                    <p class="journey-step-text">Centang pernyataan setelah membaca seluruh isi Lembar Komitmen.</p>
                                 </div>
                             </li>
                             <li class="journey-step">
@@ -184,7 +184,7 @@
                         </span>
                         <h3 class="step-title">Baca &amp; setujui</h3>
                         <p class="step-text">
-                            Baca surat pernyataan dengan saksama, lalu centang pernyataan persetujuan.
+                            Baca Lembar Komitmen dengan saksama, lalu centang pernyataan persetujuan.
                         </p>
                     </article>
                 </div>
@@ -197,7 +197,7 @@
                         </span>
                         <h3 class="step-title">Unduh PDF</h3>
                         <p class="step-text">
-                            Dokumen PDF berisi identitas dan isi surat siap diunduh.
+                            Dokumen PDF berisi identitas dan isi Lembar Komitmen siap diunduh.
                         </p>
                     </article>
                 </div>
@@ -224,7 +224,7 @@
 
 @section('mobile_cta')
     <a href="{{ route('participant.register') }}" class="btn btn-accent">
-        Mulai Isi Surat
+        Mulai Isi Lembar Komitmen
         <i class="bi bi-arrow-right" aria-hidden="true"></i>
     </a>
 @endsection

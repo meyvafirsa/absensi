@@ -12,7 +12,7 @@ class VerifyConsentDocuments extends Command
                             {--participant= : Batasi ke satu Personal Number}
                             {--json : Tampilkan ringkasan dalam format JSON}';
 
-    protected $description = 'Memeriksa keberadaan dan keaslian (SHA-256) seluruh PDF surat pernyataan tanpa mengubah berkas';
+    protected $description = 'Memeriksa keberadaan dan keaslian (SHA-256) seluruh PDF Lembar Komitmen tanpa mengubah berkas';
 
     public function handle(ConsentDocumentService $documents): int
     {

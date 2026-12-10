@@ -107,9 +107,9 @@
                 @if ($activeVersion && ! $participant->consents->contains('statement_version_id', $activeVersion->id))
                     <div class="alert alert-warning rounded-0 border-start-0 border-end-0 mb-0 small" role="alert">
                         <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>
-                        Peserta belum menyetujui surat pernyataan yang berlaku.
+                        Peserta belum menyetujui Lembar Komitmen yang berlaku.
                         @if ($participant->consents->isNotEmpty())
-                            Persetujuan yang ada dibuat sebelum surat diperbarui, sehingga peserta perlu menyetujui ulang.
+                            Persetujuan yang ada dibuat sebelum Lembar Komitmen diperbarui, sehingga peserta perlu menyetujui ulang.
                         @endif
                     </div>
                 @endif
@@ -118,7 +118,7 @@
                     <div class="admin-empty">
                         <span class="admin-empty-icon"><i class="bi bi-file-earmark-x" aria-hidden="true"></i></span>
                         <p class="fw-semibold mb-1">Belum ada persetujuan</p>
-                        <p class="mb-0 small">Peserta belum menyetujui surat pernyataan.</p>
+                        <p class="mb-0 small">Peserta belum menyetujui Lembar Komitmen.</p>
                     </div>
                 @else
                     <div class="list-group list-group-flush">
@@ -132,7 +132,7 @@
                                         <p class="mb-0 text-muted small">
                                             {{ $consent->approved_at?->locale(app()->getLocale())->translatedFormat('d M Y, H:i') }} WIB
                                             @if ($activeVersion && $consent->statement_version_id === $activeVersion->id)
-                                                <span class="admin-badge is-approved ms-1">Sesuai surat berlaku</span>
+                                                <span class="admin-badge is-approved ms-1">Sesuai Lembar Komitmen berlaku</span>
                                             @endif
                                         </p>
                                     </div>

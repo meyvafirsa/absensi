@@ -1,7 +1,7 @@
 @extends('layouts.participant')
 
-@section('title', $version ? $version->title.' — '.$event->event_name : 'Surat Pernyataan — '.$event->event_name)
-@section('meta_description', 'Baca surat pernyataan dan berikan persetujuan Anda secara digital.')
+@section('title', $version ? $version->title.' — '.$event->event_name : 'Lembar Komitmen — '.$event->event_name)
+@section('meta_description', 'Baca Lembar Komitmen dan berikan persetujuan Anda secara digital.')
 
 @section('content')
     <section class="section pt-4">
@@ -15,7 +15,7 @@
                         </div>
                         <div class="flow-step is-active">
                             <span class="flow-step-bar"></span>
-                            <span class="flow-step-label">2. Surat Pernyataan</span>
+                            <span class="flow-step-label">2. Lembar Komitmen</span>
                         </div>
                         <div class="flow-step">
                             <span class="flow-step-bar"></span>
@@ -30,9 +30,9 @@
                                     <span class="placeholder-icon">
                                         <i class="bi bi-file-earmark-x" aria-hidden="true"></i>
                                     </span>
-                                    <h1 class="section-title text-center mb-3">Surat pernyataan belum tersedia</h1>
+                                    <h1 class="section-title text-center mb-3">Lembar Komitmen belum tersedia</h1>
                                     <p class="text-muted text-center mb-4">
-                                        Panitia belum menyiapkan surat pernyataan. Silakan hubungi panitia acara.
+                                        Panitia belum menyiapkan Lembar Komitmen. Silakan hubungi panitia acara.
                                     </p>
                                     <a href="{{ route('home') }}" class="btn btn-ghost w-100">
                                         <i class="bi bi-arrow-left" aria-hidden="true"></i>
@@ -54,7 +54,7 @@
                                         <p class="text-muted small mb-4">
                                             Berlaku sejak
                                             {{ $version->published_at->locale(app()->getLocale())->translatedFormat('d F Y') }}.
-                                            Bacalah seluruh isi surat sebelum memberikan persetujuan.
+                                            Bacalah seluruh isi Lembar Komitmen sebelum memberikan persetujuan.
                                         </p>
                                     @endif
 
@@ -70,7 +70,7 @@
                                                 <i class="bi bi-check-lg" aria-hidden="true"></i>
                                             </span>
                                             <div>
-                                                <p class="fw-semibold mb-1">Anda sudah menyetujui surat ini</p>
+                                                <p class="fw-semibold mb-1">Anda sudah menyetujui Lembar Komitmen ini</p>
                                                 <p class="small text-muted mb-0">
                                                     Disetujui
                                                     {{ $consent->approved_at->locale(app()->getLocale())->translatedFormat('d F Y, H:i') }} WIB
@@ -150,7 +150,7 @@
                                                        @checked(old('agree'))
                                                        required>
                                                 <span>
-                                                    Saya telah membaca dan menyetujui seluruh isi surat pernyataan ini.
+                                                    Saya telah membaca dan menyetujui seluruh isi Lembar Komitmen ini.
                                                 </span>
                                             </label>
 
@@ -221,7 +221,7 @@
                                         </li>
                                         <li>
                                             <i class="bi bi-pen" aria-hidden="true"></i>
-                                            Tanda tangan Anda akan tercetak pada PDF surat pernyataan.
+                                            Tanda tangan Anda akan tercetak pada PDF Lembar Komitmen.
                                         </li>
                                     </ul>
                                 </aside>

@@ -1,7 +1,7 @@
 @extends('layouts.participant')
 
 @section('title', 'Cek PN — '.$event->event_name)
-@section('meta_description', 'Masukkan Personal Number untuk membaca dan menyetujui surat pernyataan digital.')
+@section('meta_description', 'Masukkan Personal Number untuk membaca dan menyetujui Lembar Komitmen digital.')
 
 @section('content')
     @php
@@ -19,7 +19,7 @@
                         </div>
                         <div class="flow-step">
                             <span class="flow-step-bar"></span>
-                            <span class="flow-step-label">2. Surat Pernyataan</span>
+                            <span class="flow-step-label">2. Lembar Komitmen</span>
                         </div>
                         <div class="flow-step">
                             <span class="flow-step-bar"></span>
@@ -108,7 +108,7 @@
                                     </button>
 
                                     <p class="form-hint text-center mt-3 mb-0">
-                                        Dengan melanjutkan, Anda akan membaca surat pernyataan sebelum memberikan persetujuan.
+                                        Dengan melanjutkan, Anda akan membaca Lembar Komitmen sebelum memberikan persetujuan.
                                     </p>
                                 </form>
                             </div>

@@ -164,7 +164,7 @@ class ParticipantRegistrationTest extends TestCase
 
         $this->post('/daftar', ['personal_number' => '12345678'])
             ->assertRedirect(route('participant.statement'))
-            ->assertSessionHas('info', 'Surat pernyataan telah diperbarui. Silakan baca dan berikan persetujuan kembali.');
+            ->assertSessionHas('info', 'Lembar Komitmen telah diperbarui. Silakan baca dan berikan persetujuan kembali.');
     }
 
     public function test_statement_page_requires_session(): void

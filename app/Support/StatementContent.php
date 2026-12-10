@@ -5,10 +5,10 @@ namespace App\Support;
 class StatementContent
 {
     /**
-     * Mengurai isi surat menjadi blok yang aman dirender.
+     * Mengurai isi Lembar Komitmen menjadi blok yang aman dirender.
      *
      * Penanda yang didukung:
-     * - "# Teks"    → subjudul surat (tampil di tengah)
+     * - "# Teks"    → subjudul Lembar Komitmen (tampil di tengah)
      * - "## Teks"   → judul bagian
      * - "| a | b |" → tabel; baris pertama menjadi header
      * - "- Teks"    → butir daftar

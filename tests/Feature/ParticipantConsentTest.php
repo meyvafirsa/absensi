@@ -63,7 +63,7 @@ class ParticipantConsentTest extends TestCase
             ->assertOk()
             ->assertSee($version->title)
             ->assertSee('Paragraf pertama surat pernyataan.')
-            ->assertSee('Saya telah membaca dan menyetujui seluruh isi surat pernyataan ini.')
+            ->assertSee('Saya telah membaca dan menyetujui seluruh isi Lembar Komitmen ini.')
             ->assertSee('name="agree"', false)
             ->assertSee('name="signature"', false)
             ->assertSee('data-signature-pad', false)
@@ -78,7 +78,7 @@ class ParticipantConsentTest extends TestCase
         $this->withSession(['participant_id' => $participant->id])
             ->get('/surat')
             ->assertOk()
-            ->assertSee('Surat pernyataan belum tersedia')
+            ->assertSee('Lembar Komitmen belum tersedia')
             ->assertDontSee('name="agree"', false);
     }
 
@@ -216,7 +216,7 @@ class ParticipantConsentTest extends TestCase
         $this->withSession(['participant_id' => $participant->id])
             ->get('/surat')
             ->assertOk()
-            ->assertSee('Anda sudah menyetujui surat ini')
+            ->assertSee('Anda sudah menyetujui Lembar Komitmen ini')
             ->assertDontSee('name="agree"', false);
     }
 
@@ -244,7 +244,7 @@ class ParticipantConsentTest extends TestCase
             ->get('/surat')
             ->assertOk()
             ->assertSee('Surat Pernyataan Terbaru')
-            ->assertDontSee('Anda sudah menyetujui surat ini');
+            ->assertDontSee('Anda sudah menyetujui Lembar Komitmen ini');
 
         $this->withSession(['participant_id' => $participant->id])
             ->post('/surat/setujui', $this->consentPayload())

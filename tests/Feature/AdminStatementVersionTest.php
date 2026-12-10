@@ -114,7 +114,7 @@ class AdminStatementVersionTest extends TestCase
 
         $this->asAdmin()->get(route('admin.versions.create'))
             ->assertOk()
-            ->assertSee('Buat Surat Pernyataan');
+            ->assertSee('Buat Lembar Komitmen');
     }
 
     public function test_admin_can_create_first_statement_and_it_is_immediately_active(): void

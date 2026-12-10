@@ -36,7 +36,7 @@
             <div class="admin-card">
                 <div class="admin-card-header">
                     <div>
-                        <h2 class="admin-card-title">Surat pernyataan</h2>
+                        <h2 class="admin-card-title">Lembar Komitmen</h2>
                         <p class="admin-card-subtitle text-break">{{ $consent->reference_number }}</p>
                     </div>
 
@@ -76,7 +76,7 @@
                             <dd>{{ $participant?->branch_office ?? '—' }}</dd>
                         </div>
                         <div>
-                            <dt>Judul surat</dt>
+                            <dt>Judul Lembar Komitmen</dt>
                             <dd>{{ $consent->statementVersion?->title ?? '—' }}</dd>
                         </div>
                         <div>
@@ -102,7 +102,7 @@
                     <div class="d-grid gap-2 mt-3">
                         <a href="{{ route('admin.consents.document', $consent) }}" class="btn btn-accent">
                             <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
-                            Unduh PDF Surat Pernyataan
+                            Unduh PDF Lembar Komitmen
                         </a>
 
                         <form method="POST"

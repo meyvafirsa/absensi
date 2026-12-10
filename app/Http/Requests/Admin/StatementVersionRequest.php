@@ -36,11 +36,11 @@ class StatementVersionRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'title.required' => 'Judul surat wajib diisi.',
-            'title.max' => 'Judul surat maksimal 200 karakter.',
-            'body.required' => 'Isi surat wajib diisi.',
-            'body.min' => 'Isi surat terlalu pendek (minimal 20 karakter).',
-            'body.max' => 'Isi surat maksimal 20.000 karakter.',
+            'title.required' => 'Judul Lembar Komitmen wajib diisi.',
+            'title.max' => 'Judul Lembar Komitmen maksimal 200 karakter.',
+            'body.required' => 'Isi Lembar Komitmen wajib diisi.',
+            'body.min' => 'Isi Lembar Komitmen terlalu pendek (minimal 20 karakter).',
+            'body.max' => 'Isi Lembar Komitmen maksimal 20.000 karakter.',
         ];
     }
 
@@ -50,8 +50,8 @@ class StatementVersionRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'title' => 'judul surat',
-            'body' => 'isi surat',
+            'title' => 'judul Lembar Komitmen',
+            'body' => 'isi Lembar Komitmen',
         ];
     }
 }

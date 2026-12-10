@@ -30,8 +30,8 @@ class LandingPageTest extends TestCase
 
         $response->assertOk()
             ->assertSee('Rapat Koordinasi Nasional')
-            ->assertSee('Surat Pernyataan')
-            ->assertSee('Mulai Isi Surat')
+            ->assertSee('Lembar Komitmen')
+            ->assertSee('Mulai Isi Lembar Komitmen')
             ->assertSee('Jakarta')
             ->assertSee(route('participant.register'), false);
     }

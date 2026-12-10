@@ -106,7 +106,7 @@ class ParticipantExportService
                 'Email',
                 'Nomor HP',
                 'Nomor Referensi',
-                'Judul Surat',
+                'Judul Lembar Komitmen',
                 'Waktu Persetujuan',
             ],
             function ($handle) use ($query): void {

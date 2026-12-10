@@ -108,7 +108,7 @@ class AdminParticipantVersionStatusTest extends TestCase
             ->assertSee('Perlu setuju ulang')
             ->assertSee('Setuju')
             ->assertSee('Belum')
-            ->assertSee('Status mengacu pada surat pernyataan yang berlaku.');
+            ->assertSee('Status mengacu pada Lembar Komitmen yang berlaku.');
 
         $this->asAdmin()->get('/admin/peserta?status=approved')
             ->assertOk()
@@ -163,7 +163,7 @@ class AdminParticipantVersionStatusTest extends TestCase
 
         $this->asAdmin()->get('/admin/peserta/'.$oldOnly->id)
             ->assertOk()
-            ->assertSee('belum menyetujui surat pernyataan yang berlaku')
+            ->assertSee('belum menyetujui Lembar Komitmen yang berlaku')
             ->assertSee('perlu menyetujui ulang');
 
         $active = $this->participant('10002', 'Peserta Aktif');
@@ -171,8 +171,8 @@ class AdminParticipantVersionStatusTest extends TestCase
 
         $this->asAdmin()->get('/admin/peserta/'.$active->id)
             ->assertOk()
-            ->assertDontSee('belum menyetujui surat pernyataan yang berlaku')
-            ->assertSee('Sesuai surat berlaku');
+            ->assertDontSee('belum menyetujui Lembar Komitmen yang berlaku')
+            ->assertSee('Sesuai Lembar Komitmen berlaku');
     }
 
     public function test_dashboard_uses_active_version_labels_and_counts(): void
@@ -192,7 +192,7 @@ class AdminParticipantVersionStatusTest extends TestCase
 
         $response->assertSee('Sudah menyetujui Lembar Komitmen')
             ->assertSee('Belum menyetujui Lembar Komitmen')
-            ->assertSee('1 peserta perlu menyetujui ulang setelah surat diperbarui.');
+            ->assertSee('1 peserta perlu menyetujui ulang setelah Lembar Komitmen diperbarui.');
     }
 
     public function test_without_active_version_approved_filter_returns_nothing(): void

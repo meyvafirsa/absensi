@@ -300,7 +300,7 @@
     <div class="consent">
         <p>
             <strong>Pernyataan persetujuan.</strong>
-            Surat pernyataan ini telah saya baca dan saya setujui secara digital pada
+            Lembar Komitmen ini telah saya baca dan saya setujui secara digital pada
             {{ $consent->approved_at->locale('id')->translatedFormat('d F Y, H:i') }} WIB.
         </p>
     </div>

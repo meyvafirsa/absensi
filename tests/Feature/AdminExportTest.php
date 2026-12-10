@@ -169,7 +169,7 @@ class AdminExportTest extends TestCase
 
         $this->assertSame([
             'No', 'Personal Number', 'Nama Peserta', 'Jabatan', 'Unit Kerja', 'Branch Office',
-            'Email', 'Nomor HP', 'Nomor Referensi', 'Judul Surat',
+            'Email', 'Nomor HP', 'Nomor Referensi', 'Judul Lembar Komitmen',
             'Waktu Persetujuan',
         ], $rows[0]);
 

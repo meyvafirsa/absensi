@@ -96,7 +96,7 @@ class ConsentController extends Controller
         }
 
         $path = Storage::disk(ConsentDocumentService::DISK)->path($consent->document_path);
-        $filename = 'Surat-Pernyataan-'.Str::slug(
+        $filename = 'Lembar-Komitmen-'.Str::slug(
             (string) $consent->participant?->personal_number ?: $consent->reference_number
         ).'.pdf';
 

@@ -77,7 +77,7 @@ class SystemCheckTest extends TestCase
         $this->assertSame('ok', $this->check($payload, 'APP_KEY')['status']);
         $this->assertSame('ok', $this->check($payload, 'Koneksi database')['status']);
         $this->assertSame('ok', $this->check($payload, 'Migrasi')['status']);
-        $this->assertSame('ok', $this->check($payload, 'Surat pernyataan aktif')['status']);
+        $this->assertSame('ok', $this->check($payload, 'Lembar Komitmen aktif')['status']);
         $this->assertSame('ok', $this->check($payload, 'Akun admin aktif')['status']);
         $this->assertSame('ok', $this->check($payload, 'Master Kode Uker')['status']);
         $this->assertSame('ok', $this->check($payload, 'Izin folder')['status']);
@@ -92,8 +92,8 @@ class SystemCheckTest extends TestCase
 
         $this->assertSame(1, $exitCode);
         $this->assertFalse($payload['ok']);
-        $this->assertSame('fail', $this->check($payload, 'Surat pernyataan aktif')['status']);
-        $this->assertStringContainsString('Belum ada surat pernyataan aktif', $this->check($payload, 'Surat pernyataan aktif')['detail']);
+        $this->assertSame('fail', $this->check($payload, 'Lembar Komitmen aktif')['status']);
+        $this->assertStringContainsString('Belum ada Lembar Komitmen aktif', $this->check($payload, 'Lembar Komitmen aktif')['detail']);
     }
 
     public function test_more_than_one_active_statement_version_is_a_failure(): void
@@ -111,8 +111,8 @@ class SystemCheckTest extends TestCase
         [$exitCode, $payload] = $this->runCheck();
 
         $this->assertSame(1, $exitCode);
-        $this->assertSame('fail', $this->check($payload, 'Surat pernyataan aktif')['status']);
-        $this->assertStringContainsString('Harus tepat satu', $this->check($payload, 'Surat pernyataan aktif')['detail']);
+        $this->assertSame('fail', $this->check($payload, 'Lembar Komitmen aktif')['status']);
+        $this->assertStringContainsString('Harus tepat satu', $this->check($payload, 'Lembar Komitmen aktif')['detail']);
     }
 
     public function test_missing_active_admin_is_a_failure(): void
@@ -167,7 +167,7 @@ class SystemCheckTest extends TestCase
         $this->seedReadyData();
 
         $this->artisan('system:check')
-            ->expectsOutputToContain('Surat pernyataan aktif')
+            ->expectsOutputToContain('Lembar Komitmen aktif')
             ->expectsOutputToContain('Semua pemeriksaan lolos')
             ->assertSuccessful();
     }

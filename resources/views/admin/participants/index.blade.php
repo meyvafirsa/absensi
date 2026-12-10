@@ -37,7 +37,7 @@
                 <p class="admin-card-subtitle">
                     {{ number_format($participants->total(), 0, ',', '.') }} peserta ditemukan.
                     @if ($activeVersion)
-                        <span class="d-block">Status mengacu pada surat pernyataan yang berlaku.</span>
+                        <span class="d-block">Status mengacu pada Lembar Komitmen yang berlaku.</span>
                     @endif
                 </p>
             </div>
@@ -165,7 +165,7 @@
                                         </span>
                                     @elseif ($isLegacyConsent)
                                         <span class="admin-badge is-pending"
-                                              title="Peserta perlu menyetujui ulang surat yang telah diperbarui">
+                                              title="Peserta perlu menyetujui ulang Lembar Komitmen yang telah diperbarui">
                                             <i class="bi bi-clock-history" aria-hidden="true"></i>
                                             Perlu setuju ulang
                                         </span>

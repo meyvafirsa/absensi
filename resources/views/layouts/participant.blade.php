@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#0a1f3c">
-    <meta name="description" content="@yield('meta_description', 'Sistem persetujuan surat pernyataan digital untuk peserta acara. Masukkan PN, baca, setujui, dan unduh PDF langsung dari smartphone.')">
+    <meta name="description" content="@yield('meta_description', 'Sistem persetujuan Lembar Komitmen digital untuk peserta acara. Masukkan PN, baca, setujui, dan unduh PDF langsung dari smartphone.')">
 
     <title>@yield('title', $event->event_name)</title>
 
@@ -27,7 +27,7 @@
 
                     <span class="brand-copy">
                         <span class="brand-title">{{ $event->event_name }}</span>
-                        <span class="brand-subtitle">Persetujuan Surat Pernyataan Digital</span>
+                        <span class="brand-subtitle">Persetujuan Lembar Komitmen Digital</span>
                     </span>
                 </a>
 
@@ -45,7 +45,7 @@
                             <a href="{{ route('home') }}" class="nav-quiet">Beranda</a>
 
                             @if (session('participant_id'))
-                                <a href="{{ route('participant.statement') }}" class="nav-quiet">Surat Saya</a>
+                                <a href="{{ route('participant.statement') }}" class="nav-quiet">Lembar Komitmen Saya</a>
                             @endif
                         @endif
                     @endif
@@ -103,12 +103,12 @@
 
                         <span class="brand-copy">
                             <span class="brand-title">{{ $event->event_name }}</span>
-                            <span class="brand-subtitle">Persetujuan Surat Pernyataan Digital</span>
+                            <span class="brand-subtitle">Persetujuan Lembar Komitmen Digital</span>
                         </span>
                     </div>
 
                     <p class="mb-0 small" style="max-width: 30rem; line-height: 1.7;">
-                        {{ $event->description ?: 'Layanan digital untuk pengisian, persetujuan, dan pengarsipan surat pernyataan peserta acara.' }}
+                        {{ $event->description ?: 'Layanan digital untuk pengisian, persetujuan, dan pengarsipan Lembar Komitmen peserta acara.' }}
                     </p>
                 </div>
 
@@ -117,7 +117,7 @@
                     <a href="{{ $participantHomeUrl }}" class="footer-link d-block">{{ $isAttendancePage ? 'Absensi' : 'Beranda' }}</a>
                     @unless ($isAttendancePage)
                         <a href="{{ route('home') }}#alur" class="footer-link d-block">Alur Persetujuan</a>
-                        <a href="{{ route('participant.register') }}" class="footer-link d-block">Mulai Isi Surat</a>
+                        <a href="{{ route('participant.register') }}" class="footer-link d-block">Mulai Isi Lembar Komitmen</a>
                     @endunless
                     <a href="{{ route('attendance.form') }}" class="footer-link d-block">Absensi Kehadiran</a>
                 </div>

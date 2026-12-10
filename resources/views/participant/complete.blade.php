@@ -1,7 +1,7 @@
 @extends('layouts.participant')
 
 @section('title', 'Persetujuan Selesai — '.$event->event_name)
-@section('meta_description', 'Bukti persetujuan surat pernyataan digital Anda.')
+@section('meta_description', 'Bukti persetujuan Lembar Komitmen digital Anda.')
 
 @section('content')
     <section class="section pt-4">
@@ -15,7 +15,7 @@
                         </div>
                         <div class="flow-step is-done">
                             <span class="flow-step-bar"></span>
-                            <span class="flow-step-label">2. Surat Pernyataan</span>
+                            <span class="flow-step-label">2. Lembar Komitmen</span>
                         </div>
                         <div class="flow-step is-active">
                             <span class="flow-step-bar"></span>
@@ -32,7 +32,7 @@
                         <h1 class="section-title mb-2">Persetujuan berhasil dicatat</h1>
                         <p class="text-muted mb-0" style="line-height: 1.7;">
                             Terima kasih, <strong>{{ $participant->name }}</strong>. Persetujuan Anda terhadap
-                            surat pernyataan telah tersimpan.
+                            Lembar Komitmen telah tersimpan.
                         </p>
 
                         <dl class="summary-list text-start mt-4">
@@ -67,7 +67,7 @@
                         <a href="{{ route('participant.document', ['consent' => $consent, 'download' => 1]) }}"
                            class="btn btn-accent w-100 mt-4">
                             <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-                            Unduh Surat Pernyataan (PDF)
+                            Unduh Lembar Komitmen (PDF)
                         </a>
                         <p class="form-hint text-center mt-2 mb-0">
                             Dokumen PDF tersimpan aman dan hanya dapat diakses oleh Anda.
@@ -76,7 +76,7 @@
                         <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
                             <a href="{{ route('participant.statement') }}" class="btn btn-ghost">
                                 <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
-                                Lihat Surat
+                                Lihat Lembar Komitmen
                             </a>
                             <a href="{{ route('home') }}" class="btn btn-ghost">
                                 <i class="bi bi-house" aria-hidden="true"></i>

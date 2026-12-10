@@ -55,15 +55,15 @@ class RegistrationController extends Controller
             return redirect()
                 ->route('participant.statement')
                 ->with('info', match (true) {
-                    ! $activeVersion => 'Surat pernyataan belum tersedia. Silakan hubungi panitia.',
-                    $hasActiveConsent => 'Anda sudah menyetujui surat pernyataan ini. Dokumen dapat diunduh pada halaman berikutnya.',
-                    default => 'Surat pernyataan telah diperbarui. Silakan baca dan berikan persetujuan kembali.',
+                    ! $activeVersion => 'Lembar Komitmen belum tersedia. Silakan hubungi panitia.',
+                    $hasActiveConsent => 'Anda sudah menyetujui Lembar Komitmen ini. Dokumen dapat diunduh pada halaman berikutnya.',
+                    default => 'Lembar Komitmen telah diperbarui. Silakan baca dan berikan persetujuan kembali.',
                 });
         }
 
         return redirect()
             ->route('participant.statement')
-            ->with('success', 'Data peserta ditemukan. Silakan baca surat pernyataan.');
+            ->with('success', 'Data peserta ditemukan. Silakan baca Lembar Komitmen.');
     }
 
     /**
