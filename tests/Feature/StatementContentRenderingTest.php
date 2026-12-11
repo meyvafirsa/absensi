@@ -113,6 +113,43 @@ class StatementContentRenderingTest extends TestCase
             ->assertSee('<dt>Branch Office</dt>', false);
     }
 
+    public function test_bold_markers_render_as_strong_tags(): void
+    {
+        $this->version(implode("\n", [
+            '## Bagian **utama**',
+            'Komitmen ini bersifat **wajib** dan mengikat.',
+            '- Poin **penting** untuk dijalankan.',
+            '',
+            '| NO | AREA **KOMITMEN** |',
+            '| --- | --- |',
+            '| **1** | Pencapaian COE |',
+        ]));
+
+        $participant = $this->participant();
+
+        $this->withSession(['participant_id' => $participant->id])
+            ->get('/surat')
+            ->assertOk()
+            ->assertSee('<h2 class="statement-heading">Bagian <strong>utama</strong></h2>', false)
+            ->assertSee('<strong>wajib</strong>', false)
+            ->assertSee('<li>Poin <strong>penting</strong> untuk dijalankan.</li>', false)
+            ->assertSee('<th scope="col">AREA <strong>KOMITMEN</strong></th>', false)
+            ->assertSee('<td><strong>1</strong></td>', false);
+    }
+
+    public function test_bold_markers_do_not_bypass_escaping(): void
+    {
+        $this->version('Teks **<script>alert(1)</script>** aman.');
+
+        $participant = $this->participant();
+
+        $this->withSession(['participant_id' => $participant->id])
+            ->get('/surat')
+            ->assertOk()
+            ->assertDontSee('<script>alert(1)</script>', false)
+            ->assertSee('<strong>&lt;script&gt;alert(1)&lt;/script&gt;</strong>', false);
+    }
+
     public function test_markup_is_escaped_and_cannot_inject_html(): void
     {
         $this->version(implode("\n", [
@@ -171,6 +208,32 @@ class StatementContentRenderingTest extends TestCase
         $this->assertNotFalse($subheadingPosition);
         $this->assertNotFalse($identityPosition);
         $this->assertLessThan($identityPosition, $subheadingPosition);
+    }
+
+    public function test_pdf_renders_bold_markers(): void
+    {
+        $version = $this->version('Komitmen ini **wajib** dijalankan.');
+        $participant = $this->participant();
+
+        $consent = Consent::create([
+            'participant_id' => $participant->id,
+            'statement_version_id' => $version->id,
+            'reference_number' => 'SP/2026/BOLD',
+            'approved_at' => now(),
+        ]);
+
+        $html = view('pdf.statement', [
+            'consent' => $consent,
+            'participant' => $participant,
+            'version' => $version,
+            'event' => EventSetting::current(),
+            'leftLogo' => null,
+            'rightLogo' => null,
+            'signature' => null,
+        ])->render();
+
+        $this->assertStringContainsString('<strong>wajib</strong>', $html);
+        $this->assertStringNotContainsString('**wajib**', $html);
     }
 
     public function test_default_commitment_letter_parses_into_all_sections(): void

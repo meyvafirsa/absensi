@@ -57,8 +57,9 @@
                     @enderror
                     <p class="form-hint">
                         Baris kosong memisahkan paragraf. Gunakan <code>#</code> untuk subjudul Lembar Komitmen,
-                        <code>##</code> untuk judul bagian, <code>-</code> untuk butir daftar, dan
-                        <code>| kolom | kolom |</code> untuk tabel (baris pertama menjadi header).
+                        <code>##</code> untuk judul bagian, <code>-</code> untuk butir daftar,
+                        <code>| kolom | kolom |</code> untuk tabel (baris pertama menjadi header), dan
+                        <code>**teks**</code> untuk menebalkan sebagian kata.
                         Teks tetap ditampilkan sebagai teks biasa, bukan HTML.
                     </p>
                 </div>

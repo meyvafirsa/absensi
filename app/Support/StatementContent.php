@@ -12,6 +12,7 @@ class StatementContent
      * - "## Teks"   → judul bagian
      * - "| a | b |" → tabel; baris pertama menjadi header
      * - "- Teks"    → butir daftar
+     * - "**Teks**"  → teks tebal di dalam paragraf, judul, daftar, atau tabel
      * - baris kosong memisahkan blok
      *
      * Semua teks tetap di-escape saat dirender, sehingga penanda ini tidak
@@ -152,6 +153,19 @@ class StatementContent
         $flushAll();
 
         return $blocks;
+    }
+
+    /**
+     * Menebalkan bagian teks yang diapit penanda **dua bintang**.
+     *
+     * Teks di-escape lebih dulu, baru penanda diubah menjadi <strong>,
+     * sehingga HTML dari input admin tetap tidak dapat dieksekusi.
+     */
+    public static function inline(?string $text): string
+    {
+        $escaped = e((string) $text);
+
+        return preg_replace('/\*\*(.+?)\*\*/u', '<strong>$1</strong>', $escaped) ?? $escaped;
     }
 
     /**
