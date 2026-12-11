@@ -65,13 +65,6 @@
                                         </dd>
                                     </div>
                                 </dl>
-
-                                <div class="d-grid gap-2 mt-4">
-                                    <a href="{{ route('attendance.form') }}" class="btn btn-accent">
-                                        <i class="bi bi-person-check" aria-hidden="true"></i>
-                                        Kembali ke Absensi
-                                    </a>
-                                </div>
                             </div>
                         </div>
                     </div>

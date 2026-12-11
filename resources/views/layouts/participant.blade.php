@@ -14,6 +14,7 @@
 <body class="@yield('body_class')">
     @php
         $isAttendancePage = request()->routeIs('attendance.*');
+        $isAttendanceDonePage = request()->routeIs('attendance.success');
         $participantHomeUrl = $isAttendancePage ? route('attendance.form') : route('home');
     @endphp
 
@@ -22,14 +23,25 @@
     <header class="site-header">
         <div class="container">
             <div class="d-flex align-items-center justify-content-between gap-3 py-2 py-md-3">
-                <a href="{{ $participantHomeUrl }}" class="brand">
-                    @include('participant.partials.brand-mark')
+                @if ($isAttendanceDonePage)
+                    <span class="brand">
+                        @include('participant.partials.brand-mark')
 
-                    <span class="brand-copy">
-                        <span class="brand-title">{{ $event->event_name }}</span>
-                        <span class="brand-subtitle">Persetujuan Lembar Komitmen Digital</span>
+                        <span class="brand-copy">
+                            <span class="brand-title">{{ $event->event_name }}</span>
+                            <span class="brand-subtitle">Persetujuan Lembar Komitmen Digital</span>
+                        </span>
                     </span>
-                </a>
+                @else
+                    <a href="{{ $participantHomeUrl }}" class="brand">
+                        @include('participant.partials.brand-mark')
+
+                        <span class="brand-copy">
+                            <span class="brand-title">{{ $event->event_name }}</span>
+                            <span class="brand-subtitle">Persetujuan Lembar Komitmen Digital</span>
+                        </span>
+                    </a>
+                @endif
 
                 <nav class="d-none d-md-flex align-items-center gap-4" aria-label="Navigasi utama">
                     @if (request()->routeIs('home'))
@@ -38,15 +50,15 @@
                             Mulai
                             <i class="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
+                    @elseif ($isAttendanceDonePage)
+                        {{-- Absensi selesai: tidak ada tautan untuk kembali ke awal. --}}
+                    @elseif ($isAttendancePage)
+                        <a href="{{ route('attendance.form') }}" class="nav-quiet">Absensi</a>
                     @else
-                        @if ($isAttendancePage)
-                            <a href="{{ route('attendance.form') }}" class="nav-quiet">Absensi</a>
-                        @else
-                            <a href="{{ route('home') }}" class="nav-quiet">Beranda</a>
+                        <a href="{{ route('home') }}" class="nav-quiet">Beranda</a>
 
-                            @if (session('participant_id'))
-                                <a href="{{ route('participant.statement') }}" class="nav-quiet">Lembar Komitmen Saya</a>
-                            @endif
+                        @if (session('participant_id'))
+                            <a href="{{ route('participant.statement') }}" class="nav-quiet">Lembar Komitmen Saya</a>
                         @endif
                     @endif
                 </nav>
@@ -112,28 +124,32 @@
                     </p>
                 </div>
 
-                <div class="col-6 col-lg-3">
-                    <p class="footer-heading">Informasi</p>
-                    <a href="{{ $participantHomeUrl }}" class="footer-link d-block">{{ $isAttendancePage ? 'Absensi' : 'Beranda' }}</a>
-                    @unless ($isAttendancePage)
-                        <a href="{{ route('home') }}#alur" class="footer-link d-block">Alur Persetujuan</a>
-                        <a href="{{ route('participant.register') }}" class="footer-link d-block">Mulai Isi Lembar Komitmen</a>
-                    @endunless
-                    <a href="{{ route('attendance.form') }}" class="footer-link d-block">Absensi Kehadiran</a>
-                </div>
+                @unless ($isAttendanceDonePage)
+                    <div class="col-6 col-lg-3">
+                        <p class="footer-heading">Informasi</p>
+                        <a href="{{ $participantHomeUrl }}" class="footer-link d-block">{{ $isAttendancePage ? 'Absensi' : 'Beranda' }}</a>
+                        @unless ($isAttendancePage)
+                            <a href="{{ route('home') }}#alur" class="footer-link d-block">Alur Persetujuan</a>
+                            <a href="{{ route('participant.register') }}" class="footer-link d-block">Mulai Isi Lembar Komitmen</a>
+                        @endunless
+                        <a href="{{ route('attendance.form') }}" class="footer-link d-block">Absensi Kehadiran</a>
+                    </div>
+                @endunless
 
-                <div class="col-6 col-lg-3">
+                <div class="col-6 col-lg-3 {{ $isAttendanceDonePage ? 'offset-lg-3' : '' }}">
                     <p class="footer-heading">Bantuan</p>
 
-                    @if ($isAttendancePage)
-                        <a href="{{ route('attendance.qr.show') }}" class="footer-link d-block">
-                            <i class="bi bi-qr-code me-2" aria-hidden="true"></i>Poster QR Absensi
-                        </a>
-                    @else
-                        <a href="{{ route('qr.show') }}" class="footer-link d-block">
-                            <i class="bi bi-qr-code me-2" aria-hidden="true"></i>Poster QR Acara
-                        </a>
-                    @endif
+                    @unless ($isAttendanceDonePage)
+                        @if ($isAttendancePage)
+                            <a href="{{ route('attendance.qr.show') }}" class="footer-link d-block">
+                                <i class="bi bi-qr-code me-2" aria-hidden="true"></i>Poster QR Absensi
+                            </a>
+                        @else
+                            <a href="{{ route('qr.show') }}" class="footer-link d-block">
+                                <i class="bi bi-qr-code me-2" aria-hidden="true"></i>Poster QR Acara
+                            </a>
+                        @endif
+                    @endunless
 
                     @if ($event->contact_email)
                         <a href="mailto:{{ $event->contact_email }}" class="footer-link d-block text-break">

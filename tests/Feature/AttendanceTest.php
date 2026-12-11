@@ -104,8 +104,10 @@ class AttendanceTest extends TestCase
             ->assertOk()
             ->assertSee('Kehadiran tercatat')
             ->assertSee($participant->name)
-            ->assertSee('Kembali ke Absensi')
+            ->assertDontSee('Kembali ke Absensi')
             ->assertDontSee('Kembali ke Beranda')
+            ->assertDontSee('Poster QR Absensi')
+            ->assertDontSee('href="'.route('attendance.form').'"', false)
             ->assertDontSee('Isi Surat Pernyataan')
             ->assertDontSee('Mulai Isi Surat');
     }
